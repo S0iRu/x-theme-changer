@@ -148,12 +148,32 @@ select {
   border-radius: 0% !important;
 }
 
-[aria-label="タイムライン: 会話"],
-[data-testid="Dropdown"] {
+[aria-label="タイムライン: 会話"] {
   background-color: rgba(0, 0, 0, 0.55) !important;
   backdrop-filter: blur(16px) saturate(160%) !important;
   -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
   border-radius: 0% !important;
+}
+
+/* ===========================
+   「…」ドロップダウンメニュー全般を不透明化
+   （スヌーズするトピック等が透けて見にくい問題の対策）
+=========================== */
+[role="menu"],
+[data-testid="Dropdown"] {
+  background-color: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 12px !important;
+}
+
+/* メニュー内側コンテナの汎用透明化クラスがメニュー本体を透けさせないようにスコープを絞る */
+[role="menu"] .r-16y2uox,
+[role="menu"] .r-kemksi,
+[role="menuitem"] .r-16y2uox,
+[role="menuitem"] .r-kemksi {
+  background-color: transparent !important;
 }
 
 [data-testid="confirmationSheetDialog"] {
