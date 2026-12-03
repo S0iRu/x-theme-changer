@@ -90,7 +90,7 @@ div[data-testid="HoverCard"] {
 }
 
 [role="dialog"][aria-modal="true"][aria-labelledby~="modal-header"] {
-  background-color: rgba(0, 0, 0, .6) !important;
+  background-color: rgba(0, 0, 0, .8) !important;
   backdrop-filter: blur(20px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -176,12 +176,25 @@ select {
   background-color: transparent !important;
 }
 
-[data-testid="confirmationSheetDialog"] {
-  background-color: rgba(0, 0, 0, 0.65) !important;
+/* 確認ダイアログ・シート型ダイアログ（メールアドレス確認等）を不透明化 */
+[data-testid="confirmationSheetDialog"],
+[data-testid="sheetDialog"],
+[role="alertdialog"] {
+  background-color: rgba(0, 0, 0, 0.85) !important;
   backdrop-filter: blur(20px) saturate(180%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
   border-radius: 16px !important;
+}
+
+/* シート型ダイアログ内部の汎用透明化クラスで本体が透けないようにする */
+[data-testid="confirmationSheetDialog"] .r-16y2uox,
+[data-testid="confirmationSheetDialog"] .r-kemksi,
+[data-testid="sheetDialog"] .r-16y2uox,
+[data-testid="sheetDialog"] .r-kemksi,
+[role="alertdialog"] .r-16y2uox,
+[role="alertdialog"] .r-kemksi {
+  background-color: transparent !important;
 }
 
 /* ===========================
